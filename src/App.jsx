@@ -27,6 +27,8 @@ import Goals from "./components/Goals";
 import Debts from "./components/Debts";
 import Notes from "./components/Notes";
 import SettingsPanel from "./components/SettingsPanel";
+import { MessageSquare } from "lucide-react"; 
+import Feedback from "./components/Feedback";
 import "./App.css";
 
 function App() {
@@ -35,6 +37,8 @@ function App() {
   const [activeView, setActiveView] = useState("dashboard");
   const [darkMode, setDarkMode] = useState(false);
   const [saveStatus, setSaveStatus] = useState("");
+
+  const [showFeedback, setShowFeedback] = useState(false);
 
   // Initialize data states
   const [transactions, setTransactions] = useState([]);
@@ -277,6 +281,7 @@ function App() {
           <Wallet size={48} style={{ animation: "pulse 1.5s infinite" }} />
           <p>Data laden...</p>
         </div>
+        
       </div>
     );
   }
@@ -329,6 +334,13 @@ function App() {
                 style={{ display: "none" }}
               />
             </label>
+            <button
+              className="icon-btn"
+              onClick={() => setShowFeedback(true)}
+              title="Feedback geven"
+            >
+              <MessageSquare size={20} />
+            </button>
             <button
               className="icon-btn logout-btn"
               onClick={handleLogout}
@@ -415,8 +427,10 @@ function App() {
           />
         )}
       </main>
+
+      {/* Feedback Modal - MOVED HERE! */}
+      {showFeedback && <Feedback onClose={() => setShowFeedback(false)} />}
     </div>
-  );
-}
+  );}
 
 export default App;
