@@ -1,0 +1,478 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Styles */
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+}
+
+.logo h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.logout-btn {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+/* Navigation Styles */
+.app-nav {
+  background: white;
+  padding: 10px 20px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 80px;
+  z-index: 90;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  color: #666;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: #f3f4f6;
+  color: #667eea;
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  padding: 20px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  background: #f7fafc;
+}
+
+/* ============================================
+   DARK MODE STYLES
+   ============================================ */
+
+body.dark-mode {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+/* Dark Mode - Header */
+.dark-mode .app-header {
+  background: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%);
+}
+
+.dark-mode .icon-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.dark-mode .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.dark-mode .logout-btn {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.dark-mode .logout-btn:hover {
+  background: rgba(239, 68, 68, 0.35);
+}
+
+/* Dark Mode - Navigation */
+.dark-mode .app-nav {
+  background: #1e293b;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .nav-item {
+  color: #cbd5e0;
+}
+
+.dark-mode .nav-item:hover {
+  background: #334155;
+  color: #a5b4fc;
+}
+
+.dark-mode .nav-item.active {
+  background: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%);
+  color: white;
+}
+
+/* Dark Mode - Main Content */
+.dark-mode .app-main {
+  background: #0f172a;
+}
+
+/* Dark Mode - All Cards and Containers */
+.dark-mode .summary-card,
+.dark-mode .chart-card,
+.dark-mode .form-card,
+.dark-mode .debt-card,
+.dark-mode .note-card,
+.dark-mode .goal-card,
+.dark-mode .budget-item,
+.dark-mode .transaction-row,
+.dark-mode .recurring-section,
+.dark-mode .transactions-container,
+.dark-mode .debts-summary .summary-card-debt,
+.dark-mode .summary-card-debt,
+.dark-mode .summary-card-goal,
+.dark-mode .summary-card-budget,
+.dark-mode .debt-type-section,
+.dark-mode .categories-group,
+.dark-mode .setting-item,
+.dark-mode .settings-section {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+/* Dark Mode - Text Colors */
+.dark-mode .section-title,
+.dark-mode .chart-title,
+.dark-mode .subsection-title,
+.dark-mode .card-label,
+.dark-mode .summary-label,
+.dark-mode .debt-name,
+.dark-mode .goal-name,
+.dark-mode .note-title,
+.dark-mode .transaction-category-name,
+.dark-mode .categories-group-title,
+.dark-mode .settings-section-title,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4 {
+  color: #f1f5f9 !important;
+}
+
+.dark-mode .card-value,
+.dark-mode .summary-value,
+.dark-mode .amount-value,
+.dark-mode .stat-value {
+  color: #e0e7ff !important;
+}
+
+.dark-mode p,
+.dark-mode span,
+.dark-mode .card-sublabel,
+.dark-mode .amount-label,
+.dark-mode .stat-label,
+.dark-mode .transaction-date,
+.dark-mode .debt-creditor,
+.dark-mode .note-date {
+  color: #cbd5e0 !important;
+}
+
+/* Dark Mode - Form Elements */
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+.dark-mode input::placeholder,
+.dark-mode select::placeholder,
+.dark-mode textarea::placeholder {
+  color: #64748b !important;
+}
+
+.dark-mode input:focus,
+.dark-mode select:focus,
+.dark-mode textarea:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+.dark-mode .form-group label {
+  color: #f1f5f9 !important;
+}
+
+/* Dark Mode - Buttons */
+.dark-mode .primary-btn {
+  background: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%) !important;
+}
+
+.dark-mode .secondary-btn {
+  background: transparent !important;
+  border-color: #334155 !important;
+  color: #cbd5e0 !important;
+}
+
+.dark-mode .secondary-btn:hover {
+  border-color: #6366f1 !important;
+  color: #a5b4fc !important;
+}
+
+.dark-mode .close-btn {
+  color: #94a3b8 !important;
+}
+
+.dark-mode .close-btn:hover {
+  background: #334155 !important;
+  color: #fca5a5 !important;
+}
+
+/* Dark Mode - Special Cards */
+.dark-mode .overall-summary-card {
+  background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 100%) !important;
+  color: white !important;
+}
+
+.dark-mode .overall-summary-card h3,
+.dark-mode .overall-summary-card .stat-label,
+.dark-mode .overall-summary-card .stat-value {
+  color: white !important;
+}
+
+/* Dark Mode - Filters and Search */
+.dark-mode .filters-section {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+}
+
+.dark-mode .search-box {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+.dark-mode .search-box input {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+}
+
+.dark-mode .filter-select {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+/* Dark Mode - Progress Bars */
+.dark-mode .debt-progress-bar,
+.dark-mode .goal-progress-bar,
+.dark-mode .budget-progress-bar,
+.dark-mode .progress-bar {
+  background: #334155 !important;
+}
+
+/* Dark Mode - Badges */
+.dark-mode .transaction-type-badge,
+.dark-mode .debt-category,
+.dark-mode .goal-category,
+.dark-mode .automatic-badge,
+.dark-mode .milestone-badge,
+.dark-mode .extra-payments-badge,
+.dark-mode .flexible-payments-badge {
+  background: #334155 !important;
+  color: #cbd5e0 !important;
+}
+
+.dark-mode .transaction-type-badge.income {
+  background: #065f46 !important;
+  color: #6ee7b7 !important;
+}
+
+.dark-mode .transaction-type-badge.expense {
+  background: #7f1d1d !important;
+  color: #fca5a5 !important;
+}
+
+/* Dark Mode - Category Chips */
+.dark-mode .category-chip,
+.dark-mode .category-chip-debt,
+.dark-mode .categories-chips .category-chip-debt {
+  background: #334155 !important;
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Dark Mode - Modal */
+.dark-mode .form-modal {
+  background: rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Dark Mode - No Data States */
+.dark-mode .no-debts,
+.dark-mode .no-notes,
+.dark-mode .no-goals,
+.dark-mode .no-transactions,
+.dark-mode .no-data,
+.dark-mode .no-budgets {
+  background: #1e293b !important;
+  color: #cbd5e0 !important;
+}
+
+.dark-mode .no-debts svg,
+.dark-mode .no-notes svg,
+.dark-mode .no-goals svg {
+  color: #475569 !important;
+}
+
+/* Dark Mode - Danger Zone */
+.dark-mode .danger-section {
+  background: #1e293b !important;
+}
+
+.dark-mode .danger-zone {
+  background: #450a0a !important;
+  border-color: #7f1d1d !important;
+}
+
+.dark-mode .danger-info h4,
+.dark-mode .danger-info p {
+  color: #fca5a5 !important;
+}
+
+/* Dark Mode - App Info */
+.dark-mode .app-info {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #cbd5e0 !important;
+}
+
+.dark-mode .app-info p,
+.dark-mode .app-info li {
+  color: #cbd5e0 !important;
+}
+
+/* Dark Mode - Transactions List */
+.dark-mode .transactions-table {
+  background: transparent !important;
+}
+
+.dark-mode .transaction-item {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Dark Mode - Recurring Items */
+.dark-mode .recurring-item {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+}
+
+.dark-mode .recurring-category,
+.dark-mode .recurring-details {
+  color: #cbd5e0 !important;
+}
+
+/* Dark Mode - Top Categories */
+.dark-mode .top-categories .category-item {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+}
+
+.dark-mode .category-name,
+.dark-mode .category-amount {
+  color: #e2e8f0 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .logo h1 {
+    font-size: 18px;
+  }
+
+  .app-nav {
+    padding: 10px;
+    gap: 5px;
+    top: 70px;
+  }
+
+  .nav-item {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+
+  .nav-item span {
+    display: none;
+  }
+
+  .app-main {
+    padding: 15px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    padding: 0 5px;
+  }
+
+  .logo {
+    gap: 8px;
+  }
+
+  .logo svg {
+    width: 24px;
+    height: 24px;
+  }
+}
