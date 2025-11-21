@@ -293,24 +293,51 @@ function App() {
         <div className="header-content">
           <div className="logo">
             <Wallet size={32} />
-            <h1>Mijn Financiën</h1>
+            <div className="logo-text">
+              <h1>
+                {session.user.user_metadata?.full_name ||
+                  session.user.email?.split("@")[0] ||
+                  "Gebruiker"}
+              </h1>
+              <span className="logo-subtitle">Mijn Financiën</span>
+            </div>
             {saveStatus === "saving" && (
-              <span style={{ fontSize: "12px", color: "#888" }}>
+              <span
+                style={{
+                  fontSize: "12px",
+                  color: "rgba(255,255,255,0.8)",
+                  marginLeft: "1rem",
+                }}
+              >
                 💾 Opslaan...
               </span>
             )}
             {saveStatus === "saved" && (
-              <span style={{ fontSize: "12px", color: "#4CAF50" }}>
+              <span
+                style={{
+                  fontSize: "12px",
+                  color: "#4CAF50",
+                  marginLeft: "1rem",
+                }}
+              >
                 ✓ Opgeslagen
               </span>
             )}
             {saveStatus === "error" && (
-              <span style={{ fontSize: "12px", color: "#f44336" }}>
+              <span
+                style={{
+                  fontSize: "12px",
+                  color: "#fca5a5",
+                  marginLeft: "1rem",
+                }}
+              >
                 ⚠ Save error
               </span>
             )}
           </div>
           <div className="header-actions">
+           
+
             <button
               className="icon-btn"
               onClick={() => setDarkMode(!darkMode)}

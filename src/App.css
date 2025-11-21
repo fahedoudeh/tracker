@@ -22,17 +22,6 @@
   margin: 0 auto;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: white;
-}
-
-.logo h1 {
-  font-size: 24px;
-  font-weight: 700;
-}
 
 .header-actions {
   display: flex;
@@ -425,6 +414,31 @@ body.dark-mode {
 .dark-mode .recurring-details {
   color: #cbd5e0 !important;
 }
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.logo-subtitle {
+  font-size: 12px;
+  opacity: 0.85;
+  font-weight: 400;
+}
 
 /* Dark Mode - Top Categories */
 .dark-mode .top-categories .category-item {
@@ -440,7 +454,10 @@ body.dark-mode {
 /* Responsive Design */
 @media (max-width: 768px) {
   .logo h1 {
-    font-size: 18px;
+    font-size: 16px;
+  }
+  .logo-subtitle {
+    font-size: 10px;
   }
 
   .app-nav {
@@ -468,10 +485,9 @@ body.dark-mode {
     padding: 0 5px;
   }
 
-  .logo {
-    gap: 8px;
+  .logo-subtitle {
+    display: none;
   }
-
   .logo svg {
     width: 24px;
     height: 24px;
